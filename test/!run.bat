@@ -1,0 +1,1 @@
+WepollDUnit.exe > 1.txt

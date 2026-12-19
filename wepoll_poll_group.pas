@@ -1,4 +1,4 @@
-unit wepoll_poll_group;
+﻿unit wepoll_poll_group;
 
 interface
 
@@ -44,7 +44,7 @@ begin
     exit(nil);
   end;
 
-  memset(poll_group, 0, sizeof(poll_group));
+  memset(poll_group, 0, sizeof(poll_group^));
 
   queue_node_init(@poll_group.queue_node);
   poll_group.port_state := port_state;

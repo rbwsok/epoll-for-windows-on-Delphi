@@ -1,4 +1,4 @@
-unit wepoll_port;
+﻿unit wepoll_port;
 
 interface
 
@@ -245,7 +245,13 @@ begin
     iocp_events := @stack_iocp_events
   else
   begin
-    iocp_events := malloc(maxevents * sizeof(iocp_events));
+
+    if NativeUInt(maxevents) > High(NativeUInt) div SizeOf(iocp_events^) then
+      exit(return_set_error(-1, ERROR_INVALID_PARAMETER));
+
+    iocp_events := malloc(NativeUInt(maxevents) * SizeOf(iocp_events^));
+
+//    iocp_events := malloc(maxevents * sizeof(iocp_events^));
     if iocp_events = nil then
     begin
       iocp_events := @stack_iocp_events;

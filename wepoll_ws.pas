@@ -1,4 +1,4 @@
-// winsock
+﻿// winsock
 unit wepoll_ws;
 
 interface

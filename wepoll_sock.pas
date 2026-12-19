@@ -1,4 +1,4 @@
-unit wepoll_sock;
+﻿unit wepoll_sock;
 
 interface
 
@@ -115,7 +115,7 @@ begin
   if sock_state = nil then
     goto err1;
 
-  memset(sock_state, 0, sizeof(sock_state));
+  memset(sock_state, 0, sizeof(sock_state^));
 
   sock_state.base_socket := base_socket;
   sock_state.poll_group := poll_group;
@@ -186,6 +186,9 @@ begin
   // EPOLLERR and EPOLLHUP are always reported, even when not requested by the
   // caller. However they are disabled after a event has been reported for a
   // socket for which the EPOLLONESHOT flag was set.
+  if ev = nil then
+    exit(return_set_error(-1, ERROR_INVALID_PARAMETER));
+
   events := ev.events or EPOLLERR or EPOLLHUP;
 
   sock_state.user_events := events;

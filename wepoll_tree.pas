@@ -1,4 +1,4 @@
-// красно-черное дерево для храннеия хендлов
+п»ї// РєСЂР°СЃРЅРѕ-С‡РµСЂРЅРѕРµ РґРµСЂРµРІРѕ РґР»СЏ С…СЂР°РЅРЅРµРёСЏ С…РµРЅРґР»РѕРІ
 
 unit wepoll_tree;
 
@@ -35,12 +35,12 @@ implementation
 
 procedure tree_init(tree: ptree_t);
 begin
-  memset(tree, 0, sizeof(tree));
+  memset(tree, 0, sizeof(tree^));
 end;
 
 procedure tree_node_init(node: ptree_node_t);
 begin
-  memset(node, 0, sizeof(node));
+  memset(node, 0, sizeof(node^));
 end;
 
 procedure tree__rotate_left(tree: ptree_t; node: ptree_node_t);

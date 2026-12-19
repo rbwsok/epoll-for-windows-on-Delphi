@@ -44,6 +44,7 @@ begin
   if ts_tree_add(@epoll__handle_tree, tree_node, ephnd) < 0 then
   begin
     // This should never happen.
+    port_close(port_state);
     port_delete(port_state);
     exit(return_set_error(0, ERROR_ALREADY_EXISTS));
   end;
@@ -134,11 +135,8 @@ var
   port_state: pport_state_t;
   num_events: Integer;
 begin
-  if maxevents <= 0 then
+  if (maxevents <= 0) or (events = nil) then
     exit(return_set_error(-1, ERROR_INVALID_PARAMETER));
-
-//  if init() < 0 then
-//    exit(-1);
 
   tree_node := ts_tree_find_and_ref(@epoll__handle_tree, ephnd);
   if tree_node = nil then
@@ -168,8 +166,6 @@ begin
 end;
 
 initialization
-  ws_global_init;
-  reflock_global_init;
-  epoll_global_init;
-
+  if wepoll_once.init < 0 then
+    RaiseLastOSError;
 end.

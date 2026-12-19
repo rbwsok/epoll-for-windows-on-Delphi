@@ -1,4 +1,4 @@
-unit wepoll_err;
+﻿unit wepoll_err;
 
 interface
 
@@ -215,7 +215,7 @@ function return_set_error(value: Integer; error: DWORD): Integer;
 procedure err_set_win_error(error: DWORD);
 function err_check_handle(handle: THandle): Integer;
 
-var
+threadvar
   errno: Integer;
 
 implementation
